@@ -192,6 +192,13 @@ p {
     margin: 0 0 0.8em;
 }
 
+/* long words break with a hyphen at the end of a line instead of moving down whole */
+p,
+li {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+}
+
 .content p:last-child {
     margin-bottom: 0;
 }
@@ -266,6 +273,8 @@ ul.nospace li {
 
 .email {
     color: inherit;
+    -webkit-hyphens: none;
+    hyphens: none;
 }
 
 /* ---- rows of links below an entry: Paper | arXiv | GitHub ---- */

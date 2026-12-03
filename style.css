@@ -9,6 +9,8 @@
     --rule: #d6d6d6;
     --mark: #fff6c2;
     --selection: #cfd9f5;
+    /* space above and below the text in the header and the footer */
+    --bar-pad: 12px;
     color-scheme: light;
 }
 
@@ -36,7 +38,7 @@ body {
     min-height: 100vh;
     min-height: 100dvh;
     margin: 0 auto;
-    padding: 18px 20px 14px;
+    padding: 0 20px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -50,7 +52,7 @@ main {
 
 nav {
     margin-bottom: 1.9em;
-    padding-bottom: 0.7em;
+    padding: var(--bar-pad) 0;
     border-bottom: 2px solid var(--rule);
 }
 
@@ -93,6 +95,7 @@ nav a[aria-current="page"]:visited {
         align-items: center;
         height: 22px;
         padding-right: 14px;
+        vertical-align: top;
         cursor: pointer;
     }
 
@@ -375,7 +378,7 @@ ul.nospace li {
 
 footer {
     margin-top: 2.6em;
-    padding-top: 0.7em;
+    padding: var(--bar-pad) 0;
     border-top: 2px solid var(--rule);
     color: var(--text-muted);
 }
@@ -386,7 +389,7 @@ footer {
     }
 
     .page {
-        padding: 14px 16px 12px;
+        padding: 0 16px;
     }
 
     h1 {

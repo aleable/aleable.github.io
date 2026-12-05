@@ -4,6 +4,8 @@
     --thumb-size: 64px;
     /* room to the left of a list for its bullets or numbers */
     --list-indent: 1.7em;
+    /* paragraphs of prose: justify (both edges straight) or left (ragged right edge) */
+    --text-align: justify;
     --bg: #fff;
     --text: #1a1a1a;
     --text-muted: #666;
@@ -195,11 +197,20 @@ p {
     margin: 0 0 0.8em;
 }
 
-/* long words break with a hyphen at the end of a line instead of moving down whole */
+/* words are never split with a hyphen: one that does not fit moves down whole.
+   Only a word longer than a whole line is broken, and where the browser can it
+   avoids ending a paragraph on a single short word. */
 p,
 li {
-    -webkit-hyphens: auto;
-    hyphens: auto;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+}
+
+/* only prose is justified: the paragraphs of a page and of a note. Entries of
+   lists stay left-aligned, where stretched lines would leave wide gaps. */
+.content>p,
+.note p {
+    text-align: var(--text-align);
 }
 
 .content p:last-child {
@@ -275,10 +286,13 @@ ul.nospace li {
     margin-bottom: 0;
 }
 
+/* contact details: plain lines, left-aligned like the lists */
+address {
+    font-style: normal;
+}
+
 .email {
     color: inherit;
-    -webkit-hyphens: none;
-    hyphens: none;
 }
 
 /* ---- rows of links below an entry: Paper | arXiv | GitHub ---- */
@@ -411,8 +425,10 @@ footer {
 }
 
 @media (max-width: 480px) {
+    /* lines this short cannot be justified without wide gaps */
     :root {
         --figure-size: 104px;
+        --text-align: left;
     }
 
     .page {

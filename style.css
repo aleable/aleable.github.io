@@ -1,6 +1,7 @@
 :root {
     --page-width: 860px;
     --figure-size: 140px;
+    --thumb-size: 64px;
     --bg: #fff;
     --text: #1a1a1a;
     --text-muted: #666;
@@ -312,22 +313,36 @@ ul.nospace li {
     white-space: nowrap;
 }
 
-/* ---- publications: thumbnail linking to the full-size figure ---- */
+/* ---- publications: an optional small figure below the title, left of the other lines ---- */
 
-.has-thumb>p {
-    overflow: hidden;
+.pub-entry p {
+    margin: 0;
 }
 
+.pub-details {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9em;
+}
+
+.pub-details>p {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* as tall as the three lines beside it: authors, venue, links */
 .pub-thumb {
-    float: right;
-    width: 79px;
-    margin: 0.25em 0 0 1em;
+    flex: none;
+    width: var(--thumb-size);
+    margin-top: 0.1em;
+    cursor: zoom-in;
 }
 
 .pub-thumb img {
     display: block;
-    width: 79px;
-    height: 79px;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
     border: 1px solid var(--rule);
     background: #fff;
     box-sizing: border-box;

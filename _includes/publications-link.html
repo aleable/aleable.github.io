@@ -1,0 +1,7 @@
+{%- comment -%}
+    Link to the publications of a code. `ids` lists the keys of the papers in
+    files/publications.bib, separated by commas; the label is plural when
+    there is more than one.
+{%- endcomment -%}
+{%- assign count = include.ids | split: "," | size -%}
+<a class="btn-link" href="/publications.html#{{ include.ids }}">Publication{% if count > 1 %}s{% endif %}</a>

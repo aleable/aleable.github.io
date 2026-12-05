@@ -175,8 +175,9 @@
         return parts.join("");
     }
 
-    // Small figure beside an entry; clicking it opens the preview below
-    // (the link to the image is the fallback without JavaScript).
+    // Small figure below an entry's title, to the left of the other lines;
+    // clicking it opens the preview below (the link to the image is the
+    // fallback without JavaScript).
     function renderThumb(entry) {
         const src = escapeHtml(entry.fields.figure || "");
         if (!src) return "";
@@ -223,17 +224,27 @@
     }
 
     function renderEntry(entry) {
-        const title = escapeHtml(entry.fields.title || "");
-        const authors = renderAuthors(entry.fields.author);
-        const referenceText = renderReferenceText(entry);
+        const title = `<strong>${escapeHtml(entry.fields.title || "")}</strong>`;
         const linksRow = renderLinksRow(entry);
+        const details = [renderAuthors(entry.fields.author), renderReferenceText(entry)]
+            .concat(linksRow ? [linksRow] : [])
+            .join("<br />\n");
         const thumb = renderThumb(entry);
-        return `<li${thumb ? ' class="has-thumb"' : ""}>${thumb}
-            <p id="${entry.key}">
-                <strong>${title}</strong><br />
-                ${authors}<br />
-                ${referenceText}${linksRow ? `<br />\n                ${linksRow}` : ""}
-            </p>
+        // With a figure the title keeps the full width and the other lines
+        // stand beside the figure; without one the entry is a single paragraph.
+        const body = thumb
+            ? `<p>${title}</p>
+                <div class="pub-details">
+                    ${thumb}
+                    <p>${details}</p>
+                </div>`
+            : `<p>${title}<br />\n${details}</p>`;
+        // The wrapper carries the id, so a link from another page marks the
+        // text and the figure together.
+        return `<li>
+            <div class="pub-entry" id="${entry.key}">
+                ${body}
+            </div>
         </li>`;
     }
 

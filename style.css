@@ -2,6 +2,8 @@
     --page-width: 860px;
     --figure-size: 140px;
     --thumb-size: 64px;
+    /* room to the left of a list for its bullets or numbers */
+    --list-indent: 1.7em;
     --bg: #fff;
     --text: #1a1a1a;
     --text-muted: #666;
@@ -220,7 +222,7 @@ a:hover {
 ol,
 ul {
     margin: 0;
-    padding-left: 1.7em;
+    padding-left: var(--list-indent);
 }
 
 li {
@@ -255,11 +257,12 @@ ul.nospace li {
     margin-bottom: 0.5em;
 }
 
-/* publication reached from a link on another page */
+/* publication reached from a link on another page: the mark runs a little past
+   the entry on both sides and takes in its number */
 .highlighted {
     background: var(--mark);
-    margin: 0 -8px;
-    padding: 5px 8px;
+    margin: 0 -8px 0 calc(-8px - var(--list-indent));
+    padding: 5px 8px 5px calc(8px + var(--list-indent));
 }
 
 .note {

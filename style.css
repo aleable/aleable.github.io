@@ -11,6 +11,8 @@
     --text-muted: #666;
     --link: #0b2e8f;
     --link-visited: #5a2d8c;
+    /* distinctions such as "Feature in Physics" */
+    --feature: #a01126;
     --rule: #d6d6d6;
     --mark: #fff6c2;
     --selection: #cfd9f5;
@@ -310,8 +312,20 @@ address {
     white-space: nowrap;
 }
 
+.feature,
+a.feature:visited,
+.feature a,
+.feature a:visited {
+    color: var(--feature);
+}
+
+.feature {
+    white-space: nowrap;
+}
+
 /* the separator stays with the link before it, so a wrapped row never starts with one */
-.btn-link:has(+ .btn-link)::after {
+.btn-link:has(+ .btn-link)::after,
+.btn-link:has(+ .feature)::after {
     content: "\2002|\2002";
     display: inline-block;
     color: var(--rule);

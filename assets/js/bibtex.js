@@ -156,6 +156,17 @@
         return "";
     }
 
+    // Distinction of a paper, e.g. "Feature in Physics", from the `feature`
+    // field; a link when `feature_url` is given.
+    function renderFeature(entry) {
+        const text = entry.fields.feature;
+        if (!text) return "";
+        const url = entry.fields.feature_url;
+        return url
+            ? `<a class="feature" href="${escapeHtml(url)}">${escapeHtml(text)}</a>`
+            : `<span class="feature">${escapeHtml(text)}</span>`;
+    }
+
     /* ---- publications.html: categorized list ---- */
 
     function renderReferenceText(entry) {
@@ -172,6 +183,8 @@
         }
         const extra = renderLinks(entry.fields.links);
         if (extra) parts.push(extra);
+        const feature = renderFeature(entry);
+        if (feature) parts.push(feature);
         return parts.join("");
     }
 
